@@ -1,70 +1,72 @@
-# Getting Started with Create React App
+# EduQuest
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+EduQuest is a learning platform that turns study into a game. Students sign in, pick a game, track their progress, and earn achievements and rewards. A parental dashboard lets families follow along.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Account registration and sign-in with JWT-based authentication
+- Game selection and per-student game progress saved to MongoDB
+- Dashboard, progress tracking, achievements, challenges, and rewards
+- Parent view for monitoring progress
+- Profile editing and help/support pages
 
-### `npm start`
+## Tech stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Frontend:** React (Create React App), Tailwind CSS
+- **Backend:** Node.js, Express, Mongoose
+- **Database:** MongoDB
+- **Auth:** JSON Web Tokens and HTTP-only cookies (bcryptjs for password hashing)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Node.js 18+
+- A MongoDB database (local or MongoDB Atlas)
 
-### `npm run build`
+### Backend
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+# create a .env file with your own values (see below)
+npm run dev        # or: node index.js
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The API runs on `http://localhost:5000` by default and exposes:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `GET /` health check
+- `/api/auth` authentication routes
+- Game progress routes under `routes/gameProgress.js`
 
-### `npm run eject`
+### Frontend
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm install
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The app opens at `http://localhost:3000`, which matches the CORS origin set in the backend.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Environment variables
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a `.env` file in the project root. Do not commit it.
 
-## Learn More
+```
+MONGO_URI=<your MongoDB connection string>
+PORT=5000
+JWT_SECRET=<a long random string>
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Project structure
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+index.js          Express server entry point
+routes/           Auth and game progress routes
+middleware/       Auth middleware
+models/           Mongoose models (User, GameProgress)
+src/              React frontend (components, pages, styles)
+```
 
-### Code Splitting
+## Status
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Work in progress. Part of an ongoing project to build an engaging, game-based learning experience.
